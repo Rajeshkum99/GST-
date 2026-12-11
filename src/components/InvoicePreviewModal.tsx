@@ -218,14 +218,15 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                   )}
                   <div>
                     <h2 className="text-xl font-bold uppercase tracking-wide">{company.name}</h2>
-                  <p className="text-blue-100 text-[11px] mt-0.5">{headerAddress}</p>
-                  <p className="text-blue-100 text-[10.5px]">
-                    GSTIN: <span className="font-mono-num font-semibold text-white">{headerGstin}</span> · PAN:{' '}
-                    <span className="font-mono-num">{company.pan}</span>
-                  </p>
-                  <p className="text-blue-200 text-[10.5px]">
-                    Tel: {company.telephone} · {company.email}
-                  </p>
+                    <p className="text-blue-100 text-[11px] mt-0.5">{headerAddress}</p>
+                    <p className="text-blue-100 text-[10.5px]">
+                      GSTIN: <span className="font-mono-num font-semibold text-white">{headerGstin}</span> · PAN:{' '}
+                      <span className="font-mono-num">{company.pan}</span>
+                    </p>
+                    <p className="text-blue-200 text-[10.5px]">
+                      Tel: {company.telephone} · {company.email}
+                    </p>
+                  </div>
                 </div>
                 <div className="sm:text-right">
                   <div className="text-2xl font-extrabold tracking-tight">TAX INVOICE</div>
