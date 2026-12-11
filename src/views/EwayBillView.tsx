@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, Download, FileText, Save, Truck } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Download, ExternalLink, FileText, Save, Truck } from 'lucide-react';
 import {
   AppSettings,
   CompanyProfile,
@@ -142,16 +142,27 @@ export const EwayBillView: React.FC<EwayBillViewProps> = ({
           </p>
         </div>
 
-        {ewayBills.length > 0 && (
-          <button
-            type="button"
-            onClick={handleDownloadBulkJson}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0F294A] bg-slate-100 hover:bg-slate-200 rounded-lg whitespace-nowrap cursor-pointer"
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href="https://ewaybillgst.gov.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0F294A] hover:bg-[#163A66] rounded-lg whitespace-nowrap cursor-pointer"
           >
-            <Download className="w-4 h-4" />
-            <span>Export Bulk EWB JSON ({ewayBills.length})</span>
-          </button>
-        )}
+            <span>Open NIC E-Way Bill Portal</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          {ewayBills.length > 0 && (
+            <button
+              type="button"
+              onClick={handleDownloadBulkJson}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#0F294A] bg-slate-100 hover:bg-slate-200 rounded-lg whitespace-nowrap cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              <span>Export Bulk EWB JSON ({ewayBills.length})</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Invoice Picker */}
