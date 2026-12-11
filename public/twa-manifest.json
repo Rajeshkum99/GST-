@@ -1,0 +1,41 @@
+{
+  "packageId": "com.akenterprises.gsttaxinvoice",
+  "host": "ais-pre-77yu42k2ycuy3qr57tqcav-851271314381.asia-east1.run.app",
+  "name": "GST TAX INVOICE",
+  "launcherName": "GST Invoice",
+  "display": "standalone",
+  "themeColor": "#0F294A",
+  "themeColorDark": "#0F294A",
+  "navigationColor": "#0F294A",
+  "navigationColorDark": "#0F294A",
+  "navigationDividerColor": "#0F294A",
+  "navigationDividerColorDark": "#0F294A",
+  "backgroundColor": "#F8FAFC",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-77yu42k2ycuy3qr57tqcav-851271314381.asia-east1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-77yu42k2ycuy3qr57tqcav-851271314381.asia-east1.run.app/pwa-maskable-512x512.png",
+  "monochromeIconUrl": "",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-77yu42k2ycuy3qr57tqcav-851271314381.asia-east1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://ais-pre-77yu42k2ycuy3qr57tqcav-851271314381.asia-east1.run.app/",
+  "minSdkVersion": 21,
+  "orientation": "default",
+  "fingerprints": []
+}

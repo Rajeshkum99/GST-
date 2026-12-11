@@ -1,0 +1,6 @@
+{
+  "name": "GST Tax Invoice",
+  "description": "Offline-first multi-state GST Tax Invoice, GSTR-1 JSON export, and Excel accounting PWA for A.K. Enterprises.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
