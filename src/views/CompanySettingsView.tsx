@@ -441,6 +441,70 @@ export const CompanySettingsView: React.FC<CompanySettingsViewProps> = ({
         </div>
       </div>
 
+      {/* Company Logo Integration */}
+      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <div>
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-[#0F294A]" />
+              <span>Company Logo Integration</span>
+            </h3>
+            <p className="text-xs text-slate-500">
+              Upload your official company logo (PNG, JPG, or SVG) to automatically print on tax invoices &amp; A4 PDFs.
+            </p>
+          </div>
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={compForm.showLogoOnInvoice !== false}
+              onChange={(e) => setCompForm({ ...compForm, showLogoOnInvoice: e.target.checked })}
+            />
+            <span>Show Logo on Invoices &amp; PDFs</span>
+          </label>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center gap-4 text-xs">
+          {compForm.logoImage ? (
+            <div className="relative w-28 h-20 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-center p-1 overflow-hidden">
+              <img src={compForm.logoImage} alt="Company Logo" className="max-w-full max-h-full object-contain" />
+            </div>
+          ) : (
+            <div className="w-28 h-20 bg-slate-50 border border-dashed border-slate-300 rounded-lg flex items-center justify-center text-slate-400 text-center p-2">
+              No Logo
+            </div>
+          )}
+
+          <div className="flex-1 space-y-2">
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                  const res = event.target?.result as string;
+                  if (res) {
+                    setCompForm((prev) => ({ ...prev, logoImage: res, showLogoOnInvoice: true }));
+                  }
+                };
+                reader.readAsDataURL(file);
+              }}
+              className="block w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#0F294A] file:text-white hover:file:bg-[#163A66] cursor-pointer"
+            />
+            {compForm.logoImage && (
+              <button
+                type="button"
+                onClick={() => setCompForm({ ...compForm, logoImage: undefined })}
+                className="px-3 py-1.5 bg-red-50 text-red-700 font-semibold rounded-lg hover:bg-red-100 cursor-pointer"
+              >
+                Remove Logo
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
       {/* Digital Signature & Authorised Signatory */}
       <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">

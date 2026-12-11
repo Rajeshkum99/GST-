@@ -39,6 +39,8 @@ export interface CompanyProfile {
   signatureSignatoryName?: string;
   signatureDesignation?: string;
   enableDigitalSignatureByDefault?: boolean;
+  logoImage?: string;
+  showLogoOnInvoice?: boolean;
   stateBranches: StateBranch[];
   updatedAt: string;
 }

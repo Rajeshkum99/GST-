@@ -592,93 +592,23 @@ async function startServer() {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
-  const isProd = process.env.NODE_ENV === 'production';
-  if (!isProd) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
-      appType: 'spa',
-    });
-
-    // Vite 8 injects /@vite/client and unconditionally attempts a WebSocket connection on port 24678
-    // even when hmr is false. Strip transport.connect(...) so container/iframe previews have zero WS errors
-    // while keeping createHotContext/updateStyle/removeStyle/ErrorOverlay intact.
-    app.get('/@vite/client', (req, res, next) => {
-      delete req.headers['if-none-match'];
-      delete req.headers['if-modified-since'];
-      delete req.headers['accept-encoding'];
-      const origWrite = res.write.bind(res);
-      const origEnd = res.end.bind(res);
-      const chunks: Buffer[] = [];
-
-      res.write = ((chunk: unknown, encoding?: unknown, cb?: unknown) => {
-        if (chunk) {
-          chunks.push(
-            Buffer.isBuffer(chunk)
-              ? chunk
-              : Buffer.from(String(chunk), typeof encoding === 'string' ? (encoding as BufferEncoding) : 'utf8')
-          );
-        }
-        if (typeof encoding === 'function') (encoding as () => void)();
-        else if (typeof cb === 'function') (cb as () => void)();
-        return true;
-      }) as typeof res.write;
-
-      res.end = ((chunk?: unknown, encoding?: unknown, cb?: unknown) => {
-        if (chunk) {
-          chunks.push(
-            Buffer.isBuffer(chunk)
-              ? chunk
-              : Buffer.from(String(chunk), typeof encoding === 'string' ? (encoding as BufferEncoding) : 'utf8')
-          );
-        }
-        let body = Buffer.concat(chunks).toString('utf8');
-        if (body.includes('transport.connect(createHMRHandler(handleMessage))')) {
-          body = body.replace(
-            'transport.connect(createHMRHandler(handleMessage));',
-            'transport.send = async () => {}; transport.invoke = async () => {};'
-          );
-          res.removeHeader('Content-Length');
-          res.removeHeader('ETag');
-          res.setHeader('Cache-Control', 'no-store');
-        }
-        res.write = origWrite;
-        res.end = origEnd;
-        return origEnd(body, 'utf8', typeof encoding === 'function' ? (encoding as () => void) : (cb as (() => void) | undefined));
-      }) as typeof res.end;
-
-      next();
-    });
-
-    app.use(vite.middlewares);
-
-    // Ensure client-side SPA routes fallback to index.html in dev mode
-    app.use('*', async (req, res, next) => {
-      const url = req.originalUrl;
-      if (url.startsWith('/api') || url.startsWith('/@') || url.includes('.')) {
-        return next();
-      }
-      try {
-        const indexPath = path.resolve(__dirname, 'index.html');
-        let html = fs.readFileSync(indexPath, 'utf-8');
-        html = await vite.transformIndexHtml(url, html);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
-      } catch (e) {
-        vite.ssrFixStacktrace(e as Error);
-        next(e);
-      }
-    });
-  } else {
-    const distPath = path.resolve(__dirname, 'dist');
+  const isProd = true; // Force static production serving for robust reliability
+  const distPath = path.resolve(__dirname, 'dist');
+  if (fs.existsSync(distPath)) {
     app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
   }
+  app.get('*', (_req, res) => {
+    const targetIndex = path.join(distPath, 'index.html');
+    if (fs.existsSync(targetIndex)) {
+      res.sendFile(targetIndex);
+    } else {
+      res.status(404).send('App build not found. Please run npm run build.');
+    }
+  });
 
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, '0.0.0.0', () => {
-    console.log(`GST Tax Invoice server running on http://0.0.0.0:${port}`);
+    console.log(`GST Tax Invoice production server running on http://0.0.0.0:${port}`);
   });
 }
 

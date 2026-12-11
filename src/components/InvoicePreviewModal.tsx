@@ -174,6 +174,21 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             </button>
             <button
               type="button"
+              onClick={() => {
+                const phone = (invoice.billedTo.mobile || '').replace(/\D/g, '');
+                const text = encodeURIComponent(
+                  `Hello *${invoice.billedTo.name}*,\n\nHere is your Tax Invoice *#${invoice.invoiceNo}* dated ${formatDateDDMMYYYY(invoice.invoiceDate)} from *${company.name}*.\n\n*Grand Total:* ₹${formatINR(invoice.grandTotal, 2)}\n*Payment Status:* ${invoice.paymentStatus}\n\nThank you for your business!`
+                );
+                const waUrl = phone ? `https://wa.me/91${phone}?text=${text}` : `https://api.whatsapp.com/send?text=${text}`;
+                window.open(waUrl, '_blank');
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 cursor-pointer min-h-[38px]"
+              title="Share invoice details via WhatsApp"
+            >
+              <span>WhatsApp</span>
+            </button>
+            <button
+              type="button"
               onClick={handleDownloadPdf}
               disabled={downloading}
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-[#0F294A] rounded-lg hover:bg-[#163A66] disabled:opacity-60 cursor-pointer min-h-[38px]"
@@ -196,9 +211,13 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         <div className="overflow-y-auto p-3 sm:p-6 bg-slate-100">
           {templateId === 'zoho-modern' ? (
             <div className="mx-auto max-w-[790px] bg-white border border-slate-200 text-slate-900 text-[11px] leading-snug shadow-sm rounded-lg overflow-hidden">
-              <div className="bg-[#0F294A] text-white p-5 flex flex-col sm:flex-row justify-between gap-4">
-                <div>
-                  <h2 className="text-xl font-bold uppercase tracking-wide">{company.name}</h2>
+              <div className="bg-[#0F294A] text-white p-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div className="flex items-center gap-3">
+                  {company.logoImage && company.showLogoOnInvoice !== false && (
+                    <img src={company.logoImage} alt="Company Logo" className="w-14 h-14 object-contain bg-white rounded-lg p-1 shrink-0" />
+                  )}
+                  <div>
+                    <h2 className="text-xl font-bold uppercase tracking-wide">{company.name}</h2>
                   <p className="text-blue-100 text-[11px] mt-0.5">{headerAddress}</p>
                   <p className="text-blue-100 text-[10.5px]">
                     GSTIN: <span className="font-mono-num font-semibold text-white">{headerGstin}</span> · PAN:{' '}
@@ -394,7 +413,12 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
               >
                 <div className="text-right text-[10px] font-medium tracking-wide mb-1">{copyType}</div>
                 <div className="flex flex-col sm:flex-row items-center gap-3">
-                  {templateId === 'ak-classic' && (
+                  {company.logoImage && company.showLogoOnInvoice !== false ? (
+                    <div className="w-28 h-20 shrink-0 border border-slate-300 p-1 flex items-center justify-center bg-white">
+                      <img src={company.logoImage} alt="Company Logo" className="max-w-full max-h-full object-contain" />
+                    </div>
+                  ) : null}
+                  {!company.logoImage && templateId === 'ak-classic' && (
                     <div className="w-28 shrink-0 border border-slate-300 p-1 text-center bg-white">
                       <div className="bg-[#0F294A] text-white text-[9px] font-bold py-0.5 tracking-wide">
                         AK ENTERPRISES
